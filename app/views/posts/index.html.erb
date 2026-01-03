@@ -1,0 +1,35 @@
+<% content_for :title, "Posts" %>
+
+<div class="journal-container">
+  <% if notice.present? %>
+    <p class="midnight-alert"><%= notice %></p>
+  <% end %>
+
+  <header class="journal-header">
+    <div class="header-flex">
+      <h1>Journal</h1>
+      <% if admin_signed_in? %>
+        <%= link_to "New Entry", new_post_path, class: "admin-button" %>
+      <% end %>
+    </div>
+    <p class="journal-subtitle">Thoughts on light, shadows, and code.</p>
+  </header>
+
+  <div id="posts" class="posts-list">
+    <% if @posts.any? %>
+      <% @posts.each do |post| %>
+        <div class="journal-item">
+          <%= render post %>
+          <% if admin_signed_in? %>
+            <div class="admin-controls">
+              <%= link_to "Edit", edit_post_path(post) %>
+              <%= button_to "Remove", post, method: :delete, data: { turbo_confirm: "Delete this entry?" } %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="empty-state">The archives are currently empty.</p>
+    <% end %>
+  </div>
+</div>

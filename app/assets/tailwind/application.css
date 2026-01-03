@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+
+@theme {
+  /* This is the Rails 8 way to define custom colors */
+  --color-charcoal: #121212;
+  --color-gold: #D4AF37;
+  --color-soft-white: #f5f5f5;
+  
+  /* You can also define custom fonts here if you want */
+  --font-display: "Inter", "sans-serif";
+}
+
+/* Gallery Grid Layout */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+  margin-bottom: 5rem;
+}
+
+/* Responsive Breakpoints */
+@media (min-width: 768px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .photo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Individual Photo Card */
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: #000000;
+  aspect-ratio: 4 / 5;
+  cursor: pointer;
+}
+
+/* Image State & Transition */
+.photo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+  filter: grayscale(100%);
+  transition: all 800ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.photo-frame:hover .photo-image {
+  opacity: 1;
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+/* Slide-up Overlay */
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+  background: linear-gradient(
+    to top, 
+    rgba(18, 18, 18, 0.9) 0%, 
+    rgba(18, 18, 18, 0) 60%
+  );
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.photo-frame:hover .photo-overlay {
+  opacity: 1;
+}
+
+/* Text Animation within Overlay */
+.photo-content {
+  transform: translateY(1.5rem);
+  transition: transform 500ms ease-out;
+}
+
+.photo-frame:hover .photo-content {
+  transform: translateY(0);
+}
+
+/* Layout & Container */
+.journal-container {
+  max-width: 48rem;
+  margin: 4rem auto;
+  padding: 0 2rem;
+}
+
+.header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1rem;
+}
+
+/* Post Wrapper */
+.journal-item {
+  position: relative;
+  margin-bottom: 6rem;
+}
+
+/* Admin Controls - Tucked away subtly */
+.admin-controls {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.admin-controls a, 
+.admin-controls button {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(212, 175, 55, 0.5); /* Faded Gold */
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 300ms ease;
+}
+
+.admin-controls a:hover, 
+.admin-controls button:hover {
+  color: var(--color-gold);
+}
+
+/* Alert/Notice Styling */
+.midnight-alert {
+  background-color: rgba(212, 175, 55, 0.1);
+  color: var(--color-gold);
+  padding: 1rem 1.5rem;
+  border-left: 2px solid var(--color-gold);
+  margin-bottom: 2rem;
+  font-size: 0.875rem;
+}
+
+/* Contact Form CSS */
+
+.contact-container {
+  max-width: 32rem;
+  margin: 4rem auto;
+}
+
+.midnight-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-gold);
+}
+
+.form-group input,
+.form-group text-area {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-soft-white);
+  padding: 0.75rem 0;
+  font-size: 1rem;
+  transition: border-color 400ms ease;
+}
+
+.form-group input:focus,
+.form-group text-area:focus {
+  outline: none;
+  border-bottom-color: var(--color-gold);
+}
+
+.form-group input[type="tel"]:focus {
+  border-bottom-color: var(--color-gold);
+  padding-left: 0.5rem; /* Slight shift for a "live" feel */
+}
+
+/* Flash Messages (Notice & Alert) */
+.flash-notice {
+  position: fixed;
+  top: 7rem;
+  right: 2rem;
+  z-index: 100;
+  background-color: var(--color-charcoal);
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold);
+  padding: 1rem 2rem;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
